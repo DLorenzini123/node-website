@@ -1,3 +1,10 @@
+/* === Misc === */
+h2 {
+  text-align: center;
+  justify-content: center;
+  display: flex;
+}
+
 body {
     font-family: system-ui, -apple-system, sans-serif;
     background-color: #0D1117;
@@ -14,6 +21,96 @@ footer {
     height: 50px;
 }
 
+#other-cool-website {
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  text-decoration-line: none;
+  color: white;
+  text-shadow: 0 0 10px #00d4ff;;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  font-size: larger;
+}
+
+/* === Coin Flip === */
+#coin {
+  display: flex;   
+  justify-content: center; 
+  margin: 0 auto;
+  margin-bottom: 10px;
+  align-items: center;    
+  width: 20vh;
+  height: 20vh;
+  border-radius: 50%;
+  background-color: #161B22;
+  font-size: clamp(0.75rem, 2.5vw, 2rem);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* === Content Grid === */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-auto-rows: minmax(100px, auto); 
+  gap: 20px; 
+
+  max-width: 800px;    
+  margin: 0 auto;     
+  width: 90%;   
+}
+
+.grid-item {
+  border: 1px solid #ccc;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+.project-image {
+  position: relative;  
+  display: inline-block; 
+  overflow: hidden;     
+  list-style: none;
+}
+
+.project-image img {
+  display: block;      
+  width: 100%;       
+  height: auto;
+  transition: 0.3s ease;
+}
+
+.project-image:hover img {
+  opacity: 0.5; 
+}
+
+.overlay {
+  color: #E6EDF3;
+  position: absolute;  
+  top: 0;
+  left: 0;
+  width: 100%;  
+  height: 100%;          
+  
+  display: flex;
+  align-items: center;  
+  justify-content: center; 
+
+  font-size: 18px;
+  opacity: 0;
+  transition: 0.3s ease;
+  pointer-events: none;
+}
+
+.project-image:hover .overlay {
+  opacity: 1;
+}
+
+/* === Navbar and Hamburger Menu === */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -48,10 +145,6 @@ footer {
     .nav-links {
         display: none;
         flex-direction: column;
-        position: absolute;     
-        top: 60px;
-        left: 83%;
-        width: 100%;
         background-color: #161B22;
     }
 

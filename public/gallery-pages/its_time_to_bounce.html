@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Is it time to bounce?</title>
+    <link rel="stylesheet" type="text/css" href="../css/style.css"/>
+</head>
+<body>
+    <nav class="navbar">
+      <h1>©Desmond Lorenzini Website™ | All Rights Reserved</h1>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <main>
+        <h1>Find out if it's time to bounce</h1>
+        <div id="coin" onclick="coinFlip()">Click Me</div>
+        <h2 id="coin-flip-results"></h2>
+    </main>
+    
+    <footer>
+      <p>©Desmond Lorenzini's Website™ | All Rights Reserved</p>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        document.querySelector(".nav-links").classList.toggle("active");
+      }
+
+      let timeToBounce = Math.random() >= 0.5;
+      let coinFlipResults = document.getElementById("coin-flip-results")
+
+      function coinFlip() {
+        let coin = document.getElementById("coin");
+
+        didCoinFlip = true;
+        coin.onclick = null;
+
+        let sadHorseImage = "url('../images/sad_horse.jpg')";
+        let happyHorseImage = "url('../images/happy_horse.jpg')";
+
+        let delay = 1000;
+        let speedUp = 50;
+        coinFlipInterval();
+
+        function coinFlipInterval() {
+            delay -= speedUp;
+            
+            if ( delay <= 50 ) {
+                speedUp = 2;
+            }
+
+            timeToBounce = !timeToBounce;
+
+            // this will be the last coin flip so randomize the value
+            if ( delay <= 0 ) {
+                timeToBounce = Math.random() >= 0.5;
+
+                // show ending text.
+                if ( timeToBounce ) {
+                    coinFlipResults.innerHTML = "YES, IT IS TIME TO BOUNCE"
+                } else {
+                    coinFlipResults.innerHTML = "No... it is not time to bounce."
+                }
+            }
+
+            if ( timeToBounce ) {
+                coin.innerHTML = "Yes";
+                coin.style.backgroundImage = happyHorseImage;
+            } else {
+                coin.innerHTML = "No";
+                coin.style.backgroundImage = sadHorseImage; 
+            }
+
+            if ( delay <= 0 ) {
+                coin.onclick = TryCoinFlipAgain;
+                return;
+            }
+
+            setTimeout(coinFlipInterval, delay);
+        }
+
+        function TryCoinFlipAgain() {
+            if ( !timeToBounce ) {
+                coinFlipResults.innerHTML = "T̶̲̎̌̀͊͗̀͗̏̆̓̃̀̅̚͝h̶̭͓̃́̽̑̄́̏̚͝e̸̢̡͈̳̩̥̟̊͌́͆ṛ̸̨̞͈̳̦̖͉́͊͐̽̊̈́͌̏͂͘͝͠͝e̷͔̣̠̻̘̲̓̄̑̏̀̇͌̌͋̌ ̸̜͓̖͖̔̇̅̓͋͒͂͝a̵̭͓͓͈͕̙̠̍̀͘r̵̭͍̠̗̪͎̾̉̈́͌͋ḛ̵͙͉̤̗̲̺̟͇̥̹̠̈́̉͛ ̶͓͉̪̗̦̫̖̝̰̲͑͂̇͌̊̍͗̒̇̕͘n̵̲̱̼̺̻̼͆͘͝͝ơ̴̧̨͈̄̉̚͝ ̶͚̗̠̐̄̅̐̌̎̈́͘ş̶̫̫̥̫̜͇͓̻͍̜͎̍͑̂͊̽̒̕ė̵̮͚̞͇̟̄͑͗́́̿̂̚c̵̞͇͉͑̈́͒͒̈̎̉̓̎̎̈ơ̵̟͚͍̠͇͍̻͇̭̙͛̾́͂̇̋̊͌̀̓̏͘͘ņ̵̧̨͚̖̯͇͎̫̥͓͉͔͕̽ͅd̷̡͇̓̋͌ͅ ̷̫́̏͗̋̆̓̉̑́̔͆̆͆͠ç̷̘̺̬̩̦͚̹̼̓̏̔́͌̂̾̏̅̆͛̀̕͘͝ͅh̷̨̢̧̢̰͚͎̙̙͓̞̪̘̀̚a̷̡̧̖͕͚͙̠̭̺̮̱̳̐̽́̈́ͅn̸̨̧̘̙̤̲̈́̄̆̂̓̀̂̑̀̒̉͛̎͗͘c̶͉̙̝̳̯͔̯̫̲͍̱̜͎̏̌̈́̈́̃́̅̀̐̋͜͜ḙ̵̢̛̺͔͓̣͓͓̜̂̆͗̽͜s̵̡̡͈̻̜͍̫̰̯̭̪̤͓͙͑̿̈̽͘̕͝";
+                coinFlipResults.style.fontWeight = 600;
+            } else {
+                coinFlipResults.innerHTML = "It is time to bounce, what more do you want?"
+            }
+
+            if ( !timeToBounce ) {
+                coin.style.backgroundImage = "url('../images/sad_horse_broken.jpg')"
+            }
+        }
+      }
+    </script>
+</body>
+</html>
