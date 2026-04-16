@@ -40,11 +40,11 @@ footer {
   margin: 0 auto;
   margin-bottom: 10px;
   align-items: center;    
-  width: 20vh;
-  height: 20vh;
+  width: max(20vw, 200px);
+  height: max(20vw, 200px);
   border-radius: 50%;
   background-color: #161B22;
-  font-size: clamp(0.75rem, 2.5vw, 2rem);
+  font-size: clamp(0.75rem, 5vw, 2.5rem);
   background-repeat: no-repeat;
   background-size: cover;
 }
